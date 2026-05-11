@@ -1,0 +1,86 @@
+.project-modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:2000;
+}
+
+.project-modal.is-open{display:block}
+
+.project-modal__backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.55);
+}
+
+.project-modal__panel{
+  position:relative;
+  width: min(720px, calc(100% - 2rem));
+  margin: 8vh auto 0;
+  padding: 1.35rem;
+  border-radius: 18px;
+  background: rgba(7,9,13,.65);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 28px 90px rgba(0,0,0,.55);
+  backdrop-filter: blur(14px);
+}
+
+html[data-theme="light"] .project-modal__panel{
+  background: rgba(246,247,251,.82);
+  border-color: rgba(13,16,32,.16);
+}
+
+.project-modal__header{
+  display:flex;
+  gap: 1rem;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+
+.project-modal__title{
+  margin:0;
+  font-size: 1.2rem;
+}
+
+.project-modal__close{
+  border-radius: 12px;
+  padding: .5rem .7rem;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.project-modal__body{
+  margin-top: .85rem;
+  color: var(--muted);
+}
+
+.project-modal__stack{
+  margin-top: 1rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap: .5rem;
+}
+
+.project-modal__chip{
+  font-family: "JetBrains Mono", ui-monospace;
+  font-size: .78rem;
+  padding: .35rem .55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.05);
+  color: rgba(243,244,246,.9);
+}
+
+html[data-theme="light"] .project-modal__chip{
+  color: rgba(13,16,32,.85);
+  border-color: rgba(13,16,32,.12);
+  background: rgba(13,16,32,.04);
+}
+
+@media (max-width: 520px){
+  .project-modal__panel{margin-top: 5vh}
+  .project-modal__title{font-size: 1.05rem}
+}
+
